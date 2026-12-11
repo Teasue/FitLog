@@ -1,0 +1,19 @@
+# 个人工作笔记（已脱敏，可以入库）
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+
+# macOS
+.DS_Store
+._*
+
+# 临时产物
+*.log
+
+# 个人对话记录（不入库）
+CONVERSATION.md

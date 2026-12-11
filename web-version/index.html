@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>FitLog · 健身饮食记录</title>
+    <meta name="description" content="记录每日训练与饮食，追踪热量、蛋白质、体重与饮水，并由 AI 教练给出分析建议。" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="FitLog" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F5F7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0B0F" />
+    <link rel="apple-touch-icon" href="./assets/icon-180.png" />
+    <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+    <link rel="stylesheet" href="./styles/app.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="sheet-root"></div>
+    <div id="toast-root"></div>
+    <noscript>请开启 JavaScript 以使用 FitLog。</noscript>
+
+    <div id="boot-fallback" hidden>
+      <div class="boot">
+        <div class="boot__mark">🏋️</div>
+        <h1>FitLog 没有启动</h1>
+        <p>页面没有正常渲染。最常见的原因是<strong>直接双击了 index.html</strong> —— 浏览器出于安全限制会拦截本地的模块脚本（file:// 协议），页面就会是一片空白；也可能是文件没有完整上传。</p>
+        <div class="boot__box">
+          <b>换成下面任意一种方式即可</b>
+          <ol>
+            <li>回到 App 文件夹，双击 <code>启动预览.bat</code>，它会用本地服务器打开（http://localhost:4173）</li>
+            <li>把整个文件夹或 <code>FitLog.zip</code> 拖到 <code>app.netlify.com/drop</code>，用生成的 <code>https://…</code> 网址访问 —— 这样才能装到 iPhone 主屏幕</li>
+            <li>只想在电脑上快速看看界面，可以双击 <code>单文件预览.html</code></li>
+          </ol>
+        </div>
+        <p class="boot__detail" id="boot-detail"></p>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var shown = false;
+        function show(detail) {
+          if (shown) return;
+          shown = true;
+          var box = document.getElementById('boot-fallback');
+          var app = document.getElementById('app');
+          if (!box) return;
+          if (app) app.style.display = 'none';
+          box.hidden = false;
+          var d = document.getElementById('boot-detail');
+          if (d) d.textContent = detail || '';
+        }
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (e && e.target && e.target.tagName === 'SCRIPT') {
+              show('脚本加载失败：' + (e.target.src || ''));
+            }
+          },
+          true,
+        );
+        setTimeout(function () {
+          if (!document.querySelector('#app .app')) {
+            show(location.protocol === 'file:' ? '当前地址是 file://，模块脚本被浏览器拦截了。' : '');
+          }
+        }, 1500);
+        window.__fitlogBootFallback = show;
+      })();
+    </script>
+    <script type="module" src="./src/app.js" onerror="window.__fitlogBootFallback && window.__fitlogBootFallback('模块脚本加载失败')"></script>
+  </body>
+</html>
