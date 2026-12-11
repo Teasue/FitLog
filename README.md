@@ -1,7 +1,15 @@
 # FitLog · 原生 iOS App（SwiftUI）
 
-把之前那个网页版重写成了**纯原生 SwiftUI** 应用：不是 WebView 套壳，界面、动画、图表、触感
-全部是系统原生组件。iPhone 上直接跑，没有浏览器地址栏，离线可用。
+记录日常健身与饮食的 iPhone App：热量与三大营养素、训练逐组记录、体重体脂曲线、趋势统计。
+**纯原生 SwiftUI**，不是 WebView 套壳；**零第三方依赖**，打开就能编译；**数据只存本机**，
+教练分析由内置规则引擎离线计算，不联网、不上传。
+
+<p align="center">
+  <img src="screenshots/ios/01-today.png" width="24%" alt="今日" />
+  <img src="screenshots/ios/02-train.png" width="24%" alt="训练" />
+  <img src="screenshots/ios/03-diet.png" width="24%" alt="饮食" />
+  <img src="screenshots/ios/05-stats-7d.png" width="24%" alt="统计" />
+</p>
 
 - 最低系统：**iOS 17.0**（用的 SwiftUI Observation 与 Swift Charts）
 - 开发环境：**macOS + Xcode 15 或更高**（Xcode 16 / 26 都可以）
@@ -10,7 +18,7 @@
 > **编译状态（2026-12-07）**：已在 Xcode 27.2 + iOS 27.2 SDK 上实际编译通过
 > （`BUILD SUCCEEDED`，0 error、0 代码 warning），并在 iPhone Air 模拟器上跑通
 > 5 个 Tab、训练进行中页面与深色模式。界面截图见 `screenshots/ios/`。
-> 真机安装也已验证（iOS 26/27 设备），App 的全部界面在模拟器上逐页核对过。
+> 真机安装也已验证。截图里是 `tools/ios-verify/demo-data.py` 生成的演示数据。
 
 ## 三步跑起来
 

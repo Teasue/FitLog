@@ -512,15 +512,16 @@ struct CustomFoodSheet: View {
 
 
     var body: some View {
-        NavigationStack {
+        let isScanning = scanning
+        return NavigationStack {
             Form {
                 Section {
                     PhotosPicker(selection: $picked, matching: .images) {
                         HStack(spacing: 10) {
                             Image(systemName: "text.viewfinder").foregroundStyle(Palette.accent)
-                            Text(scanning ? "正在识别…" : "拍营养成分表自动填写")
+                            Text(isScanning ? "正在识别…" : "拍营养成分表自动填写")
                             Spacer()
-                            if scanning { ProgressView().scaleEffect(0.85) }
+                            if isScanning { ProgressView().scaleEffect(0.85) }
                         }
                     }
                 } footer: {

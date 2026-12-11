@@ -491,16 +491,18 @@ struct WorkoutImportSheet: View {
     }
 
     var body: some View {
-        NavigationStack {
+        let hasImage = image != nil
+        let isScanning = scanning
+        return NavigationStack {
             Form {
                 Section {
                     PhotosPicker(selection: $picked, matching: .images) {
                         HStack(spacing: 10) {
-                            Image(systemName: image == nil ? "photo.badge.plus" : "arrow.triangle.2.circlepath")
+                            Image(systemName: hasImage ? "arrow.triangle.2.circlepath" : "photo.badge.plus")
                                 .foregroundStyle(Palette.accent)
-                            Text(image == nil ? "选择训练截图" : "换一张截图")
+                            Text(hasImage ? "换一张截图" : "选择训练截图")
                             Spacer()
-                            if scanning {
+                            if isScanning {
                                 ProgressView().scaleEffect(0.85)
                             }
                         }
