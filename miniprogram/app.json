@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "pages/today/today",
+    "pages/train/train",
+    "pages/diet/diet",
+    "pages/body/body",
+    "pages/stats/stats",
+    "pages/foodpicker/foodpicker"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0F1115",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "FitLog",
+    "backgroundColor": "#0F1115",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8A8F98",
+    "selectedColor": "#FF8A3D",
+    "backgroundColor": "#15181E",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/today/today", "text": "今日" },
+      { "pagePath": "pages/train/train", "text": "训练" },
+      { "pagePath": "pages/diet/diet", "text": "饮食" },
+      { "pagePath": "pages/body/body", "text": "身体" },
+      { "pagePath": "pages/stats/stats", "text": "统计" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

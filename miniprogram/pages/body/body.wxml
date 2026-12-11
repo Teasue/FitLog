@@ -1,0 +1,39 @@
+<view class="page">
+  <view class="card">
+    <view class="row between">
+      <text class="title">体重</text>
+      <text class="muted" wx:if="{{latest}}">最近 {{latest.label}}</text>
+    </view>
+    <view class="row" style="align-items: baseline; margin-top: 10rpx;">
+      <text class="num">{{latest ? latest.value : '--'}}</text>
+      <text class="muted" style="margin-left: 8rpx;">kg</text>
+      <text class="muted" style="margin-left: auto;">目标 {{goal}} kg</text>
+    </view>
+    <view class="row" style="gap: 20rpx; margin-top: 6rpx;">
+      <text class="muted" wx:if="{{bmi}}">BMI {{bmi}}</text>
+      <text class="muted" wx:if="{{diffText}}">{{diffText}}</text>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="row" style="gap: 16rpx;">
+      <input class="field" type="digit" placeholder="体重 kg" value="{{weight}}" bindinput="onWeight" />
+      <input class="field" type="digit" placeholder="体脂 %" value="{{bodyFat}}" bindinput="onBodyFat" />
+    </view>
+    <view class="btn" style="margin-top: 16rpx;" bindtap="saveBody">保存今天的记录</view>
+  </view>
+
+  <view class="card">
+    <view class="row between">
+      <text class="title">饮水</text>
+      <text class="muted">{{water}} / {{waterGoal}} ml</text>
+    </view>
+    <view class="bar" style="margin-top: 14rpx;">
+      <view class="bar-inner" style="width: {{waterPct}}%; background: #4FC3F7;"></view>
+    </view>
+    <view class="row" style="gap: 16rpx; margin-top: 20rpx;">
+      <view class="btn-ghost" style="flex:1;" bindtap="subWater">− 100 ml</view>
+      <view class="btn" style="flex:1;" bindtap="addWater">+ 100 ml</view>
+    </view>
+  </view>
+</view>

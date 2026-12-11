@@ -1,0 +1,54 @@
+<view class="page">
+  <view class="card">
+    <view class="row between">
+      <view bindtap="prevDay" class="daybtn">‹</view>
+      <view style="text-align: center;">
+        <text class="title">{{label}}</text>
+        <view class="muted">{{dateLabel}}</view>
+      </view>
+      <view bindtap="nextDay" class="daybtn {{isToday ? 'daybtn--off' : ''}}">›</view>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="row between">
+      <view>
+        <text class="muted">今日摄入</text>
+        <view><text class="num" style="font-size: 44rpx;">{{totals.kcal}}</text><text class="muted"> kcal</text></view>
+      </view>
+      <view style="text-align: right;">
+        <text class="muted">{{left >= 0 ? '还可摄入' : '超出'}}</text>
+        <view style="color: {{left >= 0 ? '#4ADE80' : '#F87171'}};">{{left >= 0 ? left : -left}} kcal</view>
+        <text class="muted">目标 {{budget}}</text>
+      </view>
+    </view>
+
+    <view class="row" style="margin-top: 16rpx; gap: 18rpx;">
+      <text class="muted">蛋白 {{totals.p}}g</text>
+      <text class="muted">碳水 {{totals.c}}g</text>
+      <text class="muted">脂肪 {{totals.f}}g</text>
+    </view>
+  </view>
+
+  <view class="card" wx:for="{{slots}}" wx:for-item="s" wx:key="slot">
+    <view class="row between">
+      <text class="title" style="font-size: 30rpx;">{{s.title}}</text>
+      <view class="row">
+        <text class="muted" style="margin-right: 16rpx;">{{s.kcal}} kcal</text>
+        <view class="addbtn" data-slot="{{s.slot}}" bindtap="addFood">+</view>
+      </view>
+    </view>
+
+    <view wx:if="{{s.items.length === 0}}" class="muted" style="margin-top: 12rpx;">点右上角 + 添加食物</view>
+
+    <block wx:for="{{s.items}}" wx:for-item="item" wx:key="id">
+      <view class="food" data-id="{{item.id}}" bindtap="tapItem">
+        <view class="row between">
+          <text>{{item.name}}</text>
+          <text>{{item.kcal}} kcal</text>
+        </view>
+        <text class="muted">{{item.detail}}</text>
+      </view>
+    </block>
+  </view>
+</view>

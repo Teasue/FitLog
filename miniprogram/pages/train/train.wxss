@@ -1,0 +1,11 @@
+.tpl { padding: 18rpx 0; border-bottom: 1rpx solid var(--sep); }
+.tpl:last-child { border-bottom: none; }
+.tpl text { display: block; }
+.hist { padding: 18rpx 0; border-bottom: 1rpx solid var(--sep); }
+.hist:last-child { border-bottom: none; }
+.hist text { display: block; }
+.mask { position: fixed; left:0; top:0; right:0; bottom:0; background: rgba(0,0,0,0.6); display:flex; align-items:flex-end; z-index: 99; }
+.panel { width: 100%; background: var(--card2); border-radius: 32rpx 32rpx 0 0; padding: 32rpx 28rpx 48rpx; }
+.field { flex:1; background: var(--card); border-radius: 16rpx; padding: 16rpx 20rpx; margin: 8rpx 0; color: var(--text); font-size: 28rpx; }
+.label { width: 110rpx; font-size: 26rpx; color: var(--text2); }
+.unit { width: 90rpx; text-align: right; font-size: 24rpx; color: var(--text3); }

@@ -1,0 +1,58 @@
+<view class="page">
+  <view class="card">
+    <view class="row between">
+      <view class="seg">
+        <view class="seg-item {{span === 7 ? 'seg-on' : ''}}" data-span="7" bindtap="switchSpan">近 7 天</view>
+        <view class="seg-item {{span === 30 ? 'seg-on' : ''}}" data-span="30" bindtap="switchSpan">近 30 天</view>
+        <view class="seg-item {{span === 90 ? 'seg-on' : ''}}" data-span="90" bindtap="switchSpan">近 90 天</view>
+      </view>
+    </view>
+
+    <view class="chart">
+      <view class="chart-inner">
+        <view class="bar-col" wx:for="{{bars}}" wx:key="key">
+          <view class="bar-wrap">
+            <view class="bar-fill {{item.isToday ? 'bar-today' : ''}}" style="height: {{item.height}}%;"></view>
+          </view>
+          <text class="bar-label">{{item.label}}</text>
+        </view>
+      </view>
+      <view class="chart-target" style="bottom: {{bars[0].targetHeight}}%;">
+        <text class="target-text">目标 {{target}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="grid">
+      <view class="cell">
+        <text class="muted">平均热量</text>
+        <view><text class="cell-num">{{summary.kcalAvg}}</text><text class="muted"> kcal</text></view>
+        <text class="muted">记录 {{summary.loggedDays}} 天</text>
+      </view>
+      <view class="cell">
+        <text class="muted">平均蛋白</text>
+        <view><text class="cell-num">{{summary.proteinAvg}}</text><text class="muted"> g</text></view>
+        <text class="muted">目标 {{summary.span}} 天口径</text>
+      </view>
+      <view class="cell">
+        <text class="muted">训练次数</text>
+        <view><text class="cell-num">{{summary.trainingDays}}</text><text class="muted"> 次</text></view>
+        <text class="muted">目标每周 4 次</text>
+      </view>
+      <view class="cell">
+        <text class="muted">连续记录</text>
+        <view><text class="cell-num">{{streak}}</text><text class="muted"> 天</text></view>
+        <text class="muted">保持下去</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="title" style="font-size: 28rpx;">数据备份</text>
+    <view class="muted" style="margin-top: 8rpx;">数据只存在本机。删除小程序或换手机会丢，建议定期导出。</view>
+    <view class="btn" style="margin-top: 18rpx;" bindtap="exportData">导出备份文件</view>
+    <view class="btn-ghost" style="margin-top: 12rpx;" bindtap="importData">从备份导入</view>
+    <view class="muted" style="margin-top: 12rpx;">导出的 JSON 与 iOS 版通用，可以直接互相导入。</view>
+  </view>
+</view>

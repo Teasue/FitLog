@@ -1,0 +1,4 @@
+.field {
+  flex: 1; background: var(--card2); border-radius: 16rpx;
+  padding: 18rpx 20rpx; color: var(--text); font-size: 28rpx;
+}

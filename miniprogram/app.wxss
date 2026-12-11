@@ -1,0 +1,53 @@
+page {
+  --bg: #0F1115;
+  --card: #191D24;
+  --card2: #15181E;
+  --text: #F2F4F8;
+  --text2: #C7CCD4;
+  --text3: #8A8F98;
+  --accent: #FF8A3D;
+  --protein: #4FC3F7;
+  --carb: #FFD166;
+  --fat: #C792EA;
+  --good: #4ADE80;
+  --warn: #FBBF24;
+  --danger: #F87171;
+  --sep: #262B33;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+.page { padding: 24rpx 28rpx 40rpx; }
+.card {
+  background: var(--card);
+  border-radius: 28rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+}
+.title { font-size: 34rpx; font-weight: 700; }
+.sub { font-size: 24rpx; color: var(--text3); }
+.num { font-size: 56rpx; font-weight: 800; letter-spacing: -1rpx; }
+.row { display: flex; align-items: center; }
+.between { justify-content: space-between; }
+.pill {
+  font-size: 22rpx; padding: 6rpx 16rpx; border-radius: 999rpx;
+  background: rgba(255,138,61,0.14); color: var(--accent);
+}
+.btn {
+  background: linear-gradient(135deg, #FFA45C, #FF8A3D);
+  color: #fff; font-size: 30rpx; font-weight: 600;
+  border-radius: 24rpx; padding: 22rpx 0; text-align: center;
+}
+.btn-ghost {
+  background: transparent; color: var(--text2);
+  border: 1rpx solid var(--sep); border-radius: 24rpx;
+  padding: 20rpx 0; text-align: center; font-size: 28rpx;
+}
+.bar {
+  height: 12rpx; border-radius: 999rpx; background: var(--sep); overflow: hidden;
+}
+.bar-inner { height: 100%; border-radius: 999rpx; }
+.divider { height: 1rpx; background: var(--sep); margin: 16rpx 0; }
+.muted { color: var(--text3); font-size: 24rpx; }

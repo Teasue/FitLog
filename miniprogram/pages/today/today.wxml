@@ -1,0 +1,77 @@
+<view class="page">
+  <view class="row between" style="margin-bottom: 8rpx;">
+    <view>
+      <text class="title">{{greeting}}<block wx:if="{{name}}">，{{name}}</block></text>
+      <view class="muted" wx:if="{{streak > 0}}">连续记录 {{streak}} 天</view>
+    </view>
+    <text class="pill">{{score}} 分</text>
+  </view>
+
+  <view class="card">
+    <view class="row between">
+      <text class="sub">今天目标</text>
+      <text class="sub" wx:if="{{credited > 0}}">含训练 +{{credited}}</text>
+    </view>
+    <view class="row" style="align-items: baseline; margin-top: 6rpx;">
+      <text class="num" style="color: {{left < 0 ? '#F87171' : '#F2F4F8'}}">{{left < 0 ? '-' : ''}}{{(left < 0 ? -left : left)}}</text>
+      <text class="muted" style="margin-left: 10rpx;">{{left < 0 ? 'kcal 超出' : 'kcal 剩余'}}</text>
+    </view>
+    <view class="muted" style="margin-top: 2rpx;">{{kcal}} / {{budget}} kcal 已摄入</view>
+    <view class="bar" style="margin-top: 16rpx;">
+      <view class="bar-inner" style="width: {{kcalPct}}%; background: {{left < 0 ? '#F87171' : '#FF8A3D'}};"></view>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="macro">
+      <view class="macro-head"><text>蛋白质</text><text class="muted">{{protein}}/{{goals.protein}}g</text></view>
+      <view class="bar"><view class="bar-inner" style="width: {{proteinPct}}%; background: #4FC3F7;"></view></view>
+    </view>
+    <view class="macro">
+      <view class="macro-head"><text>碳水</text><text class="muted">{{carbs}}/{{goals.carbs}}g</text></view>
+      <view class="bar"><view class="bar-inner" style="width: {{carbPct}}%; background: #FFD166;"></view></view>
+    </view>
+    <view class="macro">
+      <view class="macro-head"><text>脂肪</text><text class="muted">{{fat}}/{{goals.fat}}g</text></view>
+      <view class="bar"><view class="bar-inner" style="width: {{fatPct}}%; background: #C792EA;"></view></view>
+    </view>
+  </view>
+
+  <view class="quick">
+    <view class="quick-item" bindtap="goDiet">
+      <text class="quick-icon">🍽</text><text>记饮食</text>
+    </view>
+    <view class="quick-item" bindtap="addWater">
+      <text class="quick-icon">💧</text><text>喝水 +100</text>
+    </view>
+    <view class="quick-item" bindtap="logWeight">
+      <text class="quick-icon">⚖️</text><text>称体重</text>
+    </view>
+    <view class="quick-item" bindtap="goTrain">
+      <text class="quick-icon">🏋️</text><text>训练</text>
+    </view>
+  </view>
+
+  <view class="card coach">
+    <view class="row between">
+      <text class="title" style="font-size: 28rpx;">教练分析</text>
+      <text class="pill">{{headline}}</text>
+    </view>
+    <view class="muted" style="margin-top: 10rpx;">{{focus}}</view>
+    <view wx:for="{{insights}}" wx:key="title" class="insight">
+      <text class="insight-title" style="color: {{item.tone === 'good' ? '#4ADE80' : (item.tone === 'warn' ? '#FBBF24' : '#8A8F98')}}">{{item.title}}</text>
+      <text class="insight-text">{{item.text}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row between">
+      <text class="title" style="font-size: 28rpx;">今日概览</text>
+      <text class="muted">{{mealCount}} 条饮食 · {{workoutCount}} 次训练</text>
+    </view>
+    <view class="muted" style="margin-top: 10rpx;">饮水 {{water}} / {{goals.water}} ml</view>
+    <view class="bar" style="margin-top: 10rpx;">
+      <view class="bar-inner" style="width: {{waterPct}}%; background: #4FC3F7;"></view>
+    </view>
+  </view>
+</view>

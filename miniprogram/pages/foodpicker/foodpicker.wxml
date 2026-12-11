@@ -1,0 +1,51 @@
+<view class="page">
+  <input class="search" placeholder="搜索食物，如 鸡胸肉" value="{{query}}" bindinput="onSearch" />
+
+  <view class="list">
+    <view wx:for="{{foods}}" wx:key="id" class="food" data-id="{{item.id}}" bindtap="select">
+      <view class="row between">
+        <text>{{item.name}}</text>
+        <text class="muted">{{item.kcal}} kcal</text>
+      </view>
+      <text class="muted">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="btn-ghost" style="margin-top: 20rpx;" bindtap="openQuick">只填营养数据（不保存食物）</view>
+
+  <!-- 份量面板 -->
+  <view wx:if="{{showPanel}}" class="mask" bindtap="closePanel">
+    <view class="panel" catchtap="noop">
+      <text class="title">{{selected.name}}</text>
+      <view class="muted" style="margin: 8rpx 0 20rpx;">每 {{selected.base}}g 含 {{selected.kcal}} kcal</view>
+      <view class="row" style="justify-content: center; align-items: baseline;">
+        <input class="grams" type="digit" value="{{grams}}" bindinput="onGrams" focus />
+        <text class="muted" style="margin-left: 8rpx;">g</text>
+      </view>
+      <view class="row" style="justify-content: center; gap: 24rpx; margin-top: 16rpx;" wx:if="{{preview}}">
+        <text style="color:#FF8A3D;">{{preview.kcal}} kcal</text>
+        <text class="muted">蛋白 {{preview.p}}</text>
+        <text class="muted">碳水 {{preview.c}}</text>
+        <text class="muted">脂肪 {{preview.f}}</text>
+      </view>
+      <view class="btn" style="margin-top: 26rpx;" bindtap="confirmAdd">添加</view>
+      <view class="btn-ghost" style="margin-top: 12rpx;" bindtap="closePanel">取消</view>
+    </view>
+  </view>
+
+  <!-- 只填营养 -->
+  <view wx:if="{{showQuick}}" class="mask" bindtap="closeQuick">
+    <view class="panel" catchtap="noop">
+      <text class="title">记录{{title}}</text>
+      <view class="quick-form">
+        <input class="field" placeholder="名称（可留空）" value="{{quick.name}}" data-field="name" bindinput="onQuickInput" />
+        <view class="row"><text class="field-label">热量</text><input class="field" type="digit" placeholder="0" value="{{quick.kcal}}" data-field="kcal" bindinput="onQuickInput" /><text class="unit">kcal</text></view>
+        <view class="row"><text class="field-label">蛋白质</text><input class="field" type="digit" placeholder="0" value="{{quick.p}}" data-field="p" bindinput="onQuickInput" /><text class="unit">g</text></view>
+        <view class="row"><text class="field-label">碳水</text><input class="field" type="digit" placeholder="0" value="{{quick.c}}" data-field="c" bindinput="onQuickInput" /><text class="unit">g</text></view>
+        <view class="row"><text class="field-label">脂肪</text><input class="field" type="digit" placeholder="0" value="{{quick.f}}" data-field="f" bindinput="onQuickInput" /><text class="unit">g</text></view>
+      </view>
+      <view class="btn" style="margin-top: 20rpx;" bindtap="confirmQuick">添加</view>
+      <view class="btn-ghost" style="margin-top: 12rpx;" bindtap="closeQuick">取消</view>
+    </view>
+  </view>
+</view>

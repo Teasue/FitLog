@@ -1,0 +1,23 @@
+.search {
+  background: var(--card); border-radius: 20rpx; padding: 20rpx 24rpx;
+  font-size: 28rpx; color: var(--text); margin-bottom: 20rpx;
+}
+.list { background: var(--card); border-radius: 24rpx; padding: 0 24rpx; }
+.food { padding: 20rpx 0; border-bottom: 1rpx solid var(--sep); }
+.food:last-child { border-bottom: none; }
+.mask {
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6); display: flex; align-items: flex-end; z-index: 99;
+}
+.panel { width: 100%; background: var(--card2); border-radius: 32rpx 32rpx 0 0; padding: 32rpx 28rpx 48rpx; }
+.grams {
+  width: 220rpx; text-align: center; font-size: 64rpx; font-weight: 800;
+  border-bottom: 3rpx solid var(--accent); color: var(--text);
+}
+.quick-form { margin-top: 16rpx; }
+.field {
+  flex: 1; background: var(--card); border-radius: 16rpx; padding: 16rpx 20rpx;
+  margin: 8rpx 0; color: var(--text); font-size: 28rpx;
+}
+.field-label { width: 120rpx; font-size: 26rpx; color: var(--text2); }
+.unit { width: 70rpx; text-align: right; font-size: 24rpx; color: var(--text3); }
