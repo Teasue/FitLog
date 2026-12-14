@@ -1,6 +1,9 @@
 {
   "description": "FitLog 小程序版",
-  "packOptions": { "ignore": [], "include": [] },
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
   "setting": {
     "urlCheck": true,
     "es6": true,
@@ -11,7 +14,7 @@
   },
   "compileType": "miniprogram",
   "libVersion": "3.5.5",
-  "appid": "touristappid",
+  "appid": "wx9c0894448e161374",
   "projectname": "FitLog",
   "miniprogramRoot": "./"
 }
