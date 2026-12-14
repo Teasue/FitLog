@@ -23,6 +23,8 @@
       </view>
     </view>
 
+    <view wx:if="{{empty}}" class="btn-ghost" style="margin-top: 18rpx;" bindtap="copyPrevious">复制前一天的饮食</view>
+
     <view class="row" style="margin-top: 16rpx; gap: 18rpx;">
       <text class="muted">蛋白 {{totals.p}}g</text>
       <text class="muted">碳水 {{totals.c}}g</text>
@@ -32,7 +34,7 @@
 
   <view class="card" wx:for="{{slots}}" wx:for-item="s" wx:key="slot">
     <view class="row between">
-      <text class="title" style="font-size: 30rpx;">{{s.title}}</text>
+      <text class="title" style="font-size: 30rpx;" data-slot="{{s.slot}}" data-title="{{s.title}}" bindlongpress="saveCombo">{{s.title}}</text>
       <view class="row">
         <text class="muted" style="margin-right: 16rpx;">{{s.kcal}} kcal</text>
         <view class="addbtn" data-slot="{{s.slot}}" bindtap="addFood">+</view>

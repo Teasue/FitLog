@@ -330,6 +330,50 @@ function popDeleted() {
   return d
 }
 
+// 常用组合
+function saveCombo(name, items) {
+  const s = load()
+  const payload = {
+    id: uid(),
+    name: name || '组合',
+    items: items.map(m => ({ name: m.name, grams: m.grams || 0, kcal: m.kcal, p: m.p, c: m.c, f: m.f, foodId: m.foodId || null })),
+  }
+  s.combos = [payload].concat(s.combos || []).slice(0, 30)
+  save()
+  return payload
+}
+
+function applyCombo(comboId, key, slot) {
+  const combo = (load().combos || []).find(c => c.id === comboId)
+  if (!combo) return 0
+  const target = key || todayKey()
+  combo.items.forEach(item => {
+    addMeal({
+      slot, name: item.name, grams: item.grams,
+      kcal: item.kcal, p: item.p, c: item.c, f: item.f, foodId: item.foodId,
+    }, target)
+  })
+  return combo.items.length
+}
+
+function removeCombo(id) {
+  const s = load()
+  s.combos = (s.combos || []).filter(c => c.id !== id)
+  save()
+}
+
+// 复制某天的饮食到另一天
+function copyMeals(fromKey, toKey) {
+  const from = day(fromKey)
+  if (!from.meals || !from.meals.length) return 0
+  const target = ensureDay(toKey)
+  from.meals.forEach(m => {
+    target.meals.push(Object.assign({}, m, { id: uid(), time: Date.now() }))
+  })
+  save()
+  return from.meals.length
+}
+
 function setGoals(goals) {
   load().goals = Object.assign(load().goals, goals)
   save()
@@ -369,6 +413,12 @@ function periodSummary(span) {
   const pAvg = logged.length
     ? logged.reduce((a, d) => a + d.meals.reduce((x, m) => x + (m.p || 0), 0), 0) / logged.length
     : 0
+  const cAvg = logged.length
+    ? logged.reduce((a, d) => a + d.meals.reduce((x, m) => x + (m.c || 0), 0), 0) / logged.length
+    : 0
+  const fAvg = logged.length
+    ? logged.reduce((a, d) => a + d.meals.reduce((x, m) => x + (m.f || 0), 0), 0) / logged.length
+    : 0
   const trainingDays = keys.map(day).filter(d => d.workouts && d.workouts.length > 0).length
   const volume = keys.map(day).reduce((a, d) => a + (d.workouts || []).reduce((x, w) => x + (w.volume || 0), 0), 0)
   return {
@@ -376,6 +426,8 @@ function periodSummary(span) {
     loggedDays: logged.length,
     kcalAvg: Math.round(avg),
     proteinAvg: Math.round(pAvg),
+    carbAvg: Math.round(cAvg),
+    fatAvg: Math.round(fAvg),
     trainingDays,
     volume: Math.round(volume),
     streak: streak(),
@@ -391,6 +443,7 @@ module.exports = {
   addExerciseToSession, finishSession, cancelSession, lastPerformance,
   streak, latestWeight,
   toggleFavorite, markRecent, addFood, removeFood,
+  saveCombo, applyCombo, removeCombo, copyMeals,
   setGoals, setProfile, updateSettings,
   exportJSON, importJSON, periodSummary,
 }

@@ -4,7 +4,10 @@
       <text class="title">{{greeting}}<block wx:if="{{name}}">，{{name}}</block></text>
       <view class="muted" wx:if="{{streak > 0}}">连续记录 {{streak}} 天</view>
     </view>
-    <text class="pill">{{score}} 分</text>
+    <view class="row">
+      <text class="pill">{{score}} 分</text>
+      <text class="gear" bindtap="goSettings">⚙</text>
+    </view>
   </view>
 
   <view class="card">
@@ -52,7 +55,7 @@
     </view>
   </view>
 
-  <view class="card coach">
+  <view class="card coach" bindtap="goCoach">
     <view class="row between">
       <text class="title" style="font-size: 28rpx;">教练分析</text>
       <text class="pill">{{headline}}</text>

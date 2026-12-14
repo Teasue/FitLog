@@ -6,7 +6,7 @@ const SLOT_TITLE = { breakfast: '早餐', lunch: '午餐', dinner: '晚餐', sna
 Page({
   data: {
     slot: 'breakfast', key: '', title: '早餐',
-    query: '', foods: [],
+    query: '', foods: [], tab: 'favorite', combos: [],
     selected: null, showPanel: false, grams: '100', preview: null,
     showQuick: false, quick: { name: '', kcal: '', p: '', c: '', f: '' },
   },
@@ -24,8 +24,21 @@ Page({
   filter(query) {
     const s = store.load()
     const q = (query || '').trim()
-    const list = (q ? s.foods.filter(f => f.name.indexOf(q) >= 0) : s.foods).slice(0, 60)
-    this.setData({ query, foods: list.map(f => ({
+    let list
+    if (q) {
+      list = s.foods.filter(f => f.name.indexOf(q) >= 0)
+    } else if (this.data.tab === 'favorite') {
+      list = (s.favorites || []).map(id => s.foods.find(f => f.id === id)).filter(Boolean)
+    } else if (this.data.tab === 'recent') {
+      list = (s.recent || []).map(id => s.foods.find(f => f.id === id)).filter(Boolean)
+    } else {
+      list = s.foods
+    }
+    list = list.slice(0, 60)
+    this.setData({
+      query,
+      combos: (s.combos || []).map(c => ({ id: c.id, name: c.name, detail: c.items.map(i => i.name).join('、'), kcal: Math.round(c.items.reduce((a, i) => a + (i.kcal || 0), 0)) })),
+      foods: list.map(f => ({
       id: f.id, name: f.name, base: f.base || 100,
       kcal: Math.round(f.kcal), p: f.p, c: f.c, f: f.f,
       label: '每 ' + (f.base || 100) + 'g · 蛋白 ' + Fmt.num(f.p, 1) + ' · 碳水 ' + Fmt.num(f.c, 1) + ' · 脂肪 ' + Fmt.num(f.f, 1),
@@ -33,6 +46,42 @@ Page({
   },
 
   onSearch(e) { this.filter(e.detail.value) },
+
+  switchTab(e) {
+    this.setData({ tab: e.currentTarget.dataset.tab })
+    this.filter(this.data.query)
+  },
+
+  goCustom() { wx.navigateTo({ url: '/pages/customfood/customfood' }) },
+
+  longPressFood(e) {
+    const id = e.currentTarget.dataset.id
+    const food = store.load().foods.find(f => f.id === id)
+    if (!food || !food.isCustom) { wx.showToast({ title: '内置食物不能删除', icon: 'none' }); return }
+    wx.showModal({
+      title: '删除「' + food.name + '」？',
+      content: '只从食物库移除，已记录的饮食不受影响。',
+      success: res => {
+        if (!res.confirm) return
+        store.removeFood(id)
+        this.filter(this.data.query)
+        wx.showToast({ title: '已删除', icon: 'none' })
+      },
+    })
+  },
+
+  applyCombo(e) {
+    const id = e.currentTarget.dataset.id
+    const count = store.applyCombo(id, this.data.key, this.data.slot)
+    wx.showToast({ title: '已记入 ' + count + ' 样', icon: 'success' })
+    setTimeout(() => wx.navigateBack(), 400)
+  },
+
+  addFavorite(e) {
+    const id = e.currentTarget.dataset.id
+    store.toggleFavorite(id)
+    this.filter(this.data.query)
+  },
 
   select(e) {
     const id = e.currentTarget.dataset.id

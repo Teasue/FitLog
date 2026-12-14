@@ -1,8 +1,28 @@
 <view class="page">
   <input class="search" placeholder="搜索食物，如 鸡胸肉" value="{{query}}" bindinput="onSearch" />
 
+  <view class="tabs">
+    <view class="tab {{tab === 'favorite' ? 'tab-on' : ''}}" data-tab="favorite" bindtap="switchTab">常用</view>
+    <view class="tab {{tab === 'recent' ? 'tab-on' : ''}}" data-tab="recent" bindtap="switchTab">最近</view>
+    <view class="tab {{tab === 'all' ? 'tab-on' : ''}}" data-tab="all" bindtap="switchTab">全部</view>
+  </view>
+
+  <view wx:if="{{!query && combos.length > 0}}" class="combos">
+    <text class="muted" style="margin-bottom: 8rpx;">常用组合</text>
+    <view wx:for="{{combos}}" wx:key="id" class="combo" data-id="{{item.id}}" bindtap="applyCombo">
+      <view class="row between">
+        <text>{{item.name}}</text>
+        <text class="muted">{{item.kcal}} kcal</text>
+      </view>
+      <text class="muted">{{item.detail}}</text>
+    </view>
+  </view>
+
   <view class="list">
-    <view wx:for="{{foods}}" wx:key="id" class="food" data-id="{{item.id}}" bindtap="select">
+    <view wx:if="{{foods.length === 0}}" class="muted" style="padding: 30rpx 0; text-align: center;">
+      {{tab === 'favorite' ? '还没有收藏，长按食物可以加星' : (tab === 'recent' ? '还没有记录过' : '没有找到')}}
+    </view>
+    <view wx:for="{{foods}}" wx:key="id" class="food" data-id="{{item.id}}" bindtap="select" bindlongpress="longPressFood">
       <view class="row between">
         <text>{{item.name}}</text>
         <text class="muted">{{item.kcal}} kcal</text>
@@ -11,7 +31,8 @@
     </view>
   </view>
 
-  <view class="btn-ghost" style="margin-top: 20rpx;" bindtap="openQuick">只填营养数据（不保存食物）</view>
+  <view class="btn-ghost" style="margin-top: 20rpx;" bindtap="goCustom">+ 自定义食物（存进食物库）</view>
+  <view class="btn-ghost" style="margin-top: 12rpx;" bindtap="openQuick">只填营养数据（不保存食物）</view>
 
   <!-- 份量面板 -->
   <view wx:if="{{showPanel}}" class="mask" bindtap="closePanel">

@@ -49,6 +49,48 @@
   </view>
 
   <view class="card">
+    <text class="title" style="font-size: 28rpx;">宏量营养结构</text>
+    <view wx:for="{{macros}}" wx:key="name" class="macro">
+      <view class="row between">
+        <text class="muted">{{item.name}}</text>
+        <text class="muted">{{item.grams}}g · {{item.pct}}%</text>
+      </view>
+      <view class="bar" style="margin-top: 8rpx;">
+        <view class="bar-inner" style="width: {{item.pct}}%; background: {{item.color}};"></view>
+      </view>
+    </view>
+    <view class="muted" style="margin-top: 10rpx;">按热量占比计算（蛋白/碳水 4 kcal/g，脂肪 9 kcal/g）</view>
+  </view>
+
+  <view class="card">
+    <view class="row between">
+      <text class="title" style="font-size: 28rpx;">训练打卡</text>
+      <text class="muted">近 10 周</text>
+    </view>
+    <view class="heat">
+      <view wx:for="{{heat}}" wx:key="key" class="heat-cell heat-{{item.level}}"></view>
+    </view>
+    <view class="row" style="margin-top: 10rpx;">
+      <text class="muted">少</text>
+      <view class="heat-cell heat-0" style="margin: 0 6rpx;"></view>
+      <view class="heat-cell heat-1" style="margin: 0 6rpx;"></view>
+      <view class="heat-cell heat-2" style="margin: 0 6rpx;"></view>
+      <view class="heat-cell heat-3" style="margin: 0 6rpx;"></view>
+      <view class="heat-cell heat-4" style="margin: 0 6rpx;"></view>
+      <text class="muted">多</text>
+      <text class="muted" style="margin-left: auto;">颜色越深 = 当天训练容量越大</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row between">
+      <text class="title" style="font-size: 28rpx;">本周小结</text>
+      <text class="pill" bindtap="copyReport">复制</text>
+    </view>
+    <text class="report">{{report}}</text>
+  </view>
+
+  <view class="card">
     <text class="title" style="font-size: 28rpx;">数据备份</text>
     <view class="muted" style="margin-top: 8rpx;">数据只存在本机。删除小程序或换手机会丢，建议定期导出。</view>
     <view class="btn" style="margin-top: 18rpx;" bindtap="exportData">导出备份文件</view>

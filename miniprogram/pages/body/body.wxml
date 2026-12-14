@@ -25,6 +25,15 @@
 
   <view class="card">
     <view class="row between">
+      <text class="title" style="font-size: 28rpx;">体重趋势（近 30 天）</text>
+      <text class="muted" wx:if="{{!hasChart}}">还没有数据</text>
+    </view>
+    <canvas wx:if="{{hasChart}}" type="2d" id="weightChart" style="width: 100%; height: 180px; margin-top: 12rpx;"></canvas>
+    <view wx:else class="muted" style="margin-top: 12rpx;">记录几天体重后这里会出现曲线</view>
+  </view>
+
+  <view class="card">
+    <view class="row between">
       <text class="title">饮水</text>
       <text class="muted">{{water}} / {{waterGoal}} ml</text>
     </view>

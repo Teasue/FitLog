@@ -1,0 +1,5 @@
+.field { flex: 1; background: var(--card2); border-radius: 16rpx; padding: 16rpx 20rpx; margin: 8rpx 0; color: var(--text); font-size: 28rpx; text-align: right; }
+.label { width: 220rpx; font-size: 26rpx; color: var(--text2); }
+.unit { width: 90rpx; text-align: right; font-size: 24rpx; color: var(--text3); }
+.picker { flex: 1; text-align: right; }
+.picker-value { font-size: 26rpx; color: var(--accent); padding: 16rpx 0; }

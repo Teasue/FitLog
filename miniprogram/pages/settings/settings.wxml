@@ -1,0 +1,72 @@
+<view class="page">
+  <view class="card">
+    <text class="title" style="font-size: 28rpx;">身体资料</text>
+    <input class="field" placeholder="称呼（可留空）" value="{{profile.name}}" data-field="name" bindinput="onProfileInput" />
+    <view class="row">
+      <text class="label">性别</text>
+      <picker mode="selector" range="{{['男','女']}}" value="{{sexIndex}}" bindchange="onSex" class="picker">
+        <view class="picker-value">{{sexIndex === 1 ? '女' : '男'}}</view>
+      </picker>
+    </view>
+    <view class="row">
+      <text class="label">年龄</text>
+      <input class="field" type="number" value="{{profile.age}}" data-field="age" bindinput="onProfileInput" /><text class="unit">岁</text>
+    </view>
+    <view class="row">
+      <text class="label">身高</text>
+      <input class="field" type="digit" value="{{profile.height}}" data-field="height" bindinput="onProfileInput" /><text class="unit">cm</text>
+    </view>
+    <view class="row">
+      <text class="label">体重</text>
+      <input class="field" type="digit" value="{{profile.weight}}" data-field="weight" bindinput="onProfileInput" /><text class="unit">kg</text>
+    </view>
+    <view class="row">
+      <text class="label">目标体重</text>
+      <input class="field" type="digit" value="{{profile.targetWeight}}" data-field="targetWeight" bindinput="onProfileInput" /><text class="unit">kg</text>
+    </view>
+    <view class="row">
+      <text class="label">日常活动量</text>
+      <picker mode="selector" range="{{activityNames}}" value="{{activityIndex}}" bindchange="onActivity" class="picker">
+        <view class="picker-value">{{activityNames[activityIndex]}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row between">
+      <text class="title" style="font-size: 28rpx;">每日目标</text>
+      <text class="pill" bindtap="autoCalculate">自动计算</text>
+    </view>
+    <view class="muted" style="margin-top: 6rpx;">按 Mifflin-St Jeor 算 BMR → ×活动系数 → ×0.85（内建减脂缺口）</view>
+    <view class="row"><text class="label">热量</text><input class="field" type="digit" value="{{goals.kcal}}" data-field="kcal" bindinput="onGoalInput" /><text class="unit">kcal</text></view>
+    <view class="row"><text class="label">蛋白质</text><input class="field" type="digit" value="{{goals.protein}}" data-field="protein" bindinput="onGoalInput" /><text class="unit">g</text></view>
+    <view class="row"><text class="label">碳水</text><input class="field" type="digit" value="{{goals.carbs}}" data-field="carbs" bindinput="onGoalInput" /><text class="unit">g</text></view>
+    <view class="row"><text class="label">脂肪</text><input class="field" type="digit" value="{{goals.fat}}" data-field="fat" bindinput="onGoalInput" /><text class="unit">g</text></view>
+    <view class="row"><text class="label">饮水</text><input class="field" type="digit" value="{{goals.water}}" data-field="water" bindinput="onGoalInput" /><text class="unit">ml</text></view>
+    <view class="row"><text class="label">每周训练</text><input class="field" type="digit" value="{{goals.workoutsPerWeek}}" data-field="workoutsPerWeek" bindinput="onGoalInput" /><text class="unit">次</text></view>
+  </view>
+
+  <view class="card">
+    <text class="title" style="font-size: 28rpx;">训练偏好</text>
+    <view class="row">
+      <text class="label">组间休息</text>
+      <picker mode="selector" range="{{['60 秒','90 秒','120 秒']}}" value="{{restIndex}}" bindchange="onRest" class="picker">
+        <view class="picker-value">{{['60 秒','90 秒','120 秒'][restIndex]}}</view>
+      </picker>
+    </view>
+    <view class="row">
+      <text class="label">训练消耗计入额度</text>
+      <picker mode="selector" range="{{creditNames}}" value="{{creditIndex}}" bindchange="onCredit" class="picker">
+        <view class="picker-value">{{creditNames[creditIndex]}}</view>
+      </picker>
+    </view>
+    <view class="muted">当日额度 = 每日目标 + 训练消耗 × 比例。只统计填了消耗的训练。</view>
+  </view>
+
+  <view class="card">
+    <text class="title" style="font-size: 28rpx;">数据</text>
+    <view class="btn" style="margin-top: 16rpx;" bindtap="exportData">导出备份文件</view>
+    <view class="btn-ghost" style="margin-top: 12rpx;" bindtap="importData">从备份导入</view>
+    <view class="btn-ghost" style="margin-top: 12rpx; color: #F87171;" bindtap="clearAll">清空全部数据</view>
+  </view>
+</view>

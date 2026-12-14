@@ -9,7 +9,7 @@ const SLOTS = [
 ]
 
 Page({
-  data: { key: '', isToday: true, label: '', dateLabel: '', totals: {}, budget: 0, left: 0, slots: [] },
+  data: { key: '', isToday: true, label: '', dateLabel: '', totals: {}, budget: 0, left: 0, slots: [], empty: true },
 
   onLoad() { this.setData({ key: store.todayKey() }) },
   onShow() { this.refresh() },
@@ -42,6 +42,7 @@ Page({
       budget,
       left: Math.round(budget - n.kcal),
       slots,
+      empty: (d.meals || []).length === 0,
     })
   },
 
@@ -54,6 +55,33 @@ Page({
     if (next > store.todayKey()) return
     this.setData({ key: next })
     this.refresh()
+  },
+
+  copyPrevious() {
+    const from = Fmt.addDays(this.data.key, -1)
+    const count = store.copyMeals(from, this.data.key)
+    if (count === 0) { wx.showToast({ title: '前一天没有记录', icon: 'none' }); return }
+    this.refresh()
+    wx.showToast({ title: '已复制 ' + count + ' 条', icon: 'success' })
+  },
+
+  // 长按餐段标题 → 存为常用组合
+  saveCombo(e) {
+    const slot = e.currentTarget.dataset.slot
+    const title = e.currentTarget.dataset.title
+    const items = (store.day(this.data.key).meals || []).filter(m => m.slot === slot)
+    if (!items.length) { wx.showToast({ title: '这一餐还没记录', icon: 'none' }); return }
+    wx.showModal({
+      title: '存为常用组合',
+      editable: true,
+      content: title + '·' + items.length + ' 样',
+      placeholderText: '组合名称',
+      success: res => {
+        if (!res.confirm) return
+        store.saveCombo((res.content || '').trim() || title, items)
+        wx.showToast({ title: '已保存组合', icon: 'success' })
+      },
+    })
   },
 
   addFood(e) {

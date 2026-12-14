@@ -111,4 +111,63 @@ function todayFocus(store) {
   return lines
 }
 
-module.exports = { analyze, todayFocus, averageWater }
+// 活动系数
+const ACTIVITY = [
+  { id: 'sedentary', name: '久坐（很少运动）', factor: 1.2 },
+  { id: 'light', name: '轻度（每周 1-2 次）', factor: 1.375 },
+  { id: 'moderate', name: '中等（每周 3-4 次）', factor: 1.55 },
+  { id: 'active', name: '高（每周 5-6 次）', factor: 1.725 },
+  { id: 'veryActive', name: '很高（每天训练）', factor: 1.9 },
+]
+
+// Mifflin-St Jeor → TDEE × 0.85（内建 15% 减脂缺口）
+function autoGoals(profile) {
+  const w = Number(profile.weight) || 70
+  const h = Number(profile.height) || 175
+  const age = Number(profile.age) || 28
+  const bmr = profile.sex === 'female'
+    ? 10 * w + 6.25 * h - 5 * age - 161
+    : 10 * w + 6.25 * h - 5 * age + 5
+  const activity = ACTIVITY.find(a => a.id === profile.activity) || ACTIVITY[2]
+  const tdee = bmr * activity.factor
+  const kcal = Math.round((tdee * 0.85) / 10) * 10
+  const protein = Math.round(w * 2)
+  const fat = Math.round((kcal * 0.25) / 9)
+  const carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4))
+  return {
+    kcal, protein, carbs, fat,
+    water: Math.round((w * 35) / 100) * 100,
+    workoutsPerWeek: 4,
+  }
+}
+
+// 完整版：洞察 + 下一步建议（对齐 iOS 的 CoachSheet）
+function fullReport(store) {
+  const result = analyze(store)
+  const tips = buildTips(store, result.summary)
+  return Object.assign({}, result, { tips })
+}
+
+function buildTips(store, summary) {
+  const s = store.load()
+  const g = s.goals
+  const tips = []
+  if (summary.proteinAvg < g.protein * 0.9) {
+    const gain = Math.max(0, Math.round((g.protein - summary.proteinAvg) / 3))
+    tips.push('每餐加 1 份高蛋白（鸡胸 150g / 鸡蛋 2 个 / 希腊酸奶 150g），一天可多 ' + gain + ' g 蛋白。')
+  }
+  if (summary.kcalAvg > g.kcal * 1.1) {
+    tips.push('把含糖饮料换成无糖茶或气泡水，通常一天能省下 150–250 kcal。')
+  }
+  if (summary.trainingDays < g.workoutsPerWeek) {
+    tips.push('本周固定 ' + (g.workoutsPerWeek - summary.trainingDays) + ' 个训练时段写进日历，到点直接按模板开练。')
+  }
+  const water = averageWater(store, 7)
+  if (water < g.water * 0.8) {
+    tips.push('在桌上放一个 1L 水壶，上午、下午各喝完一壶，晚上补剩下的目标量。')
+  }
+  if (!tips.length) tips.push('维持当前节奏，下周尝试把某个动作的重量或次数提高一点点，渐进超负荷。')
+  return tips.slice(0, 3)
+}
+
+module.exports = { analyze, todayFocus, averageWater, autoGoals, fullReport, ACTIVITY }

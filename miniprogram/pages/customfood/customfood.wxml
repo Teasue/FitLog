@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="card">
+    <text class="muted">食物名称</text>
+    <input class="field" placeholder="例如 妈妈牌红烧肉" value="{{name}}" data-field="name" bindinput="onInput" />
+  </view>
+
+  <view class="card">
+    <text class="title" style="font-size: 28rpx;">这组营养值对应</text>
+    <view class="row">
+      <input class="field" type="digit" placeholder="100" value="{{base}}" data-field="base" bindinput="onInput" />
+      <text class="unit">克</text>
+    </view>
+    <view class="muted">按包装标注填，比如「每份 30g：120 kcal」，这里填 30。之后按任意克数记录都会按它换算。</view>
+
+    <view class="divider"></view>
+
+    <view class="row"><text class="label">热量</text><input class="field" type="digit" placeholder="0" value="{{kcal}}" data-field="kcal" bindinput="onInput" /><text class="unit">kcal</text></view>
+    <view class="row"><text class="label">蛋白质</text><input class="field" type="digit" placeholder="0" value="{{p}}" data-field="p" bindinput="onInput" /><text class="unit">g</text></view>
+    <view class="row"><text class="label">碳水</text><input class="field" type="digit" placeholder="0" value="{{c}}" data-field="c" bindinput="onInput" /><text class="unit">g</text></view>
+    <view class="row"><text class="label">脂肪</text><input class="field" type="digit" placeholder="0" value="{{f}}" data-field="f" bindinput="onInput" /><text class="unit">g</text></view>
+  </view>
+
+  <view class="btn" bindtap="save">保存到食物库</view>
+  <view class="muted" style="margin-top: 16rpx; text-align: center;">保存后可以在食物列表里长按删除</view>
+</view>

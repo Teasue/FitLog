@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="card hero">
+    <view class="score" style="color: {{tone}};">{{score}}</view>
+    <view class="muted">状态分</view>
+    <text class="title" style="margin-top: 6rpx;">{{headline}}</text>
+    <view class="muted" style="margin-top: 6rpx;">
+      近 7 天记录了 {{summary.loggedDays}} 天饮食、{{summary.trainingDays}} 次训练
+    </view>
+  </view>
+
+  <view wx:for="{{insights}}" wx:key="title" class="card insight" style="background: {{item.bg}};">
+    <text class="insight-title" style="color: {{item.color}};">{{item.title}}</text>
+    <text class="insight-text">{{item.text}}</text>
+  </view>
+
+  <view class="card" wx:if="{{tips.length > 0}}">
+    <text class="title" style="font-size: 28rpx;">下一步</text>
+    <view wx:for="{{tips}}" wx:key="index" class="tip">
+      <text class="tip-index">{{index + 1}}</text>
+      <text class="tip-text">{{item}}</text>
+    </view>
+  </view>
+
+  <text class="muted" style="display: block; text-align: center; margin-top: 20rpx;">
+    分析由 App 内置规则引擎在本机计算，不上传数据，仅供参考、不构成医疗建议。
+  </text>
+</view>

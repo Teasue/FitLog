@@ -85,4 +85,6 @@ Page({
   goDiet() { wx.switchTab({ url: '/pages/diet/diet' }) },
   goTrain() { wx.switchTab({ url: '/pages/train/train' }) },
   goBody() { wx.switchTab({ url: '/pages/body/body' }) },
+  goSettings() { wx.navigateTo({ url: '/pages/settings/settings' }) },
+  goCoach() { wx.navigateTo({ url: '/pages/coach/coach' }) },
 })
