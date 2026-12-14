@@ -1,0 +1,6 @@
+.field { background: var(--card2); border-radius: 16rpx; padding: 16rpx 20rpx; margin: 8rpx 0; color: var(--text); font-size: 28rpx; }
+.field.small { flex: 1; text-align: center; }
+.label { width: 90rpx; font-size: 26rpx; color: var(--text2); }
+.ex { padding: 16rpx 0; border-bottom: 1rpx solid var(--sep); }
+.ex:last-child { border-bottom: none; }
+.del { color: var(--text3); margin-left: 16rpx; padding: 0 10rpx; }

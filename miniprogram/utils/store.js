@@ -121,9 +121,20 @@ function addWorkout(workout, k) {
 }
 
 function removeWorkout(id, k) {
-  const d = ensureDay(k || todayKey())
+  const target = k || todayKey()
+  const d = ensureDay(target)
+  const target_ = d.workouts.find(w => w.id === id)
+  if (target_) pushDeleted(target_, target)
   d.workouts = d.workouts.filter(w => w.id !== id)
   save()
+}
+
+function undoRemoveWorkout() {
+  const d = popDeleted()
+  if (!d) return false
+  ensureDay(d.key).workouts.push(d.workout)
+  save()
+  return true
 }
 
 // 训练消耗回填当日额度
@@ -192,6 +203,133 @@ function removeFood(id) {
   save()
 }
 
+function saveTemplate(template) {
+  const s = load()
+  const list = s.templates
+  const i = list.findIndex(t => t.id === template.id)
+  if (i >= 0) list[i] = template
+  else list.push(Object.assign({ id: uid() }, template))
+  save()
+}
+
+function deleteTemplate(id) {
+  const s = load()
+  s.templates = s.templates.filter(t => t.id !== id)
+  save()
+}
+
+// 进行中的训练
+function session() { return load().session || null }
+
+function startSession(template) {
+  const s = load()
+  const exercises = (template.exercises || []).map(e => ({
+    id: uid(),
+    name: e.name,
+    targetSets: e.sets,
+    targetReps: e.reps,
+    sets: Array.from({ length: Math.max(1, e.sets) }, () => ({ id: uid(), weight: Number(e.weight) || 0, reps: Number(e.reps) || 0, done: false })),
+  }))
+  s.session = { id: uid(), name: template.name, start: Date.now(), exercises }
+  save()
+  return s.session
+}
+
+function startFreeSession() {
+  const s = load()
+  s.session = { id: uid(), name: '自由训练', start: Date.now(), exercises: [] }
+  save()
+  return s.session
+}
+
+function updateSession(fn) {
+  const s = load()
+  if (!s.session) return null
+  fn(s.session)
+  save()
+  return s.session
+}
+
+function addExerciseToSession(name, sets, reps) {
+  return updateSession(session => {
+    session.exercises.push({
+      id: uid(),
+      name,
+      targetSets: sets,
+      targetReps: reps,
+      sets: Array.from({ length: Math.max(1, sets) }, () => ({ id: uid(), weight: 0, reps: reps, done: false })),
+    })
+  })
+}
+
+function finishSession() {
+  const s = load()
+  const session = s.session
+  if (!session) return null
+  const sets = []
+  session.exercises.forEach(ex => {
+    ex.sets.forEach(set => {
+      if (set.done) sets.push({ exercise: ex.name, weight: Number(set.weight) || 0, reps: Number(set.reps) || 0, done: true })
+    })
+  })
+  const end = Date.now()
+  const workout = {
+    id: uid(),
+    name: session.name,
+    start: session.start,
+    end,
+    minutes: Math.max(1, Math.round((end - session.start) / 60000)),
+    sets,
+    volume: sets.reduce((a, set) => a + set.weight * set.reps, 0),
+    source: 'App 内训练',
+  }
+  const key = todayKey()
+  const day = ensureDay(key)
+  day.workouts.push(workout)
+  s.session = null
+  save()
+  return workout
+}
+
+function cancelSession() {
+  const s = load()
+  s.session = null
+  save()
+}
+
+// 某动作上一次的表现（渐进超负荷提示）
+function lastPerformance(exercise, beforeKey) {
+  const s = load()
+  const start = beforeKey || todayKey()
+  for (let offset = 1; offset <= 120; offset++) {
+    const key = Fmt.addDays(start, -offset)
+    const log = s.days[key]
+    if (!log) continue
+    for (let i = (log.workouts || []).length - 1; i >= 0; i--) {
+      const w = log.workouts[i]
+      const matched = (w.sets || []).filter(set => set.done && String(set.exercise).trim() === String(exercise).trim())
+      if (!matched.length) continue
+      const best = matched.reduce((a, b) => (b.weight > a.weight ? b : a), matched[0])
+      return { key, sets: matched.length, weight: best.weight, reps: best.reps }
+    }
+  }
+  return null
+}
+
+// 最近删除的训练（撤销用）
+function pushDeleted(workout, key) {
+  load().deletedWorkout = { workout, key, at: Date.now() }
+  save()
+}
+
+function popDeleted() {
+  const s = load()
+  const d = s.deletedWorkout
+  s.deletedWorkout = null
+  save()
+  return d
+}
+
 function setGoals(goals) {
   load().goals = Object.assign(load().goals, goals)
   save()
@@ -248,7 +386,9 @@ module.exports = {
   load, save, raw, uid,
   todayKey, day, ensureDay, nutrition, hasContent,
   addMeal, removeMeal, setWater, logWeight,
-  addWorkout, removeWorkout, workoutEnergy, creditedKcal, kcalBudget,
+  addWorkout, removeWorkout, undoRemoveWorkout, workoutEnergy, creditedKcal, kcalBudget,
+  saveTemplate, deleteTemplate, session, startSession, startFreeSession, updateSession,
+  addExerciseToSession, finishSession, cancelSession, lastPerformance,
   streak, latestWeight,
   toggleFavorite, markRecent, addFood, removeFood,
   setGoals, setProfile, updateSettings,

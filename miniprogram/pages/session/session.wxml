@@ -1,0 +1,72 @@
+<view class="page" style="padding-bottom: {{restLeft > 0 ? '220rpx' : '40rpx'}};">
+  <view class="row between">
+    <view>
+      <text class="title">{{session.name}}</text>
+      <view class="muted">{{elapsed}} · {{doneSets}}/{{totalSets}} 组 · {{volume}} kg</view>
+    </view>
+    <view class="pill" bindtap="finish">完成</view>
+  </view>
+
+  <view class="card" wx:for="{{exercises}}" wx:for-item="ex" wx:key="id">
+    <view class="row between">
+      <view>
+        <text class="title" style="font-size: 30rpx;">{{ex.name}}</text>
+        <view class="muted">{{ex.target}}</view>
+        <view class="hint" wx:if="{{ex.hint}}">{{ex.hint}}</view>
+      </view>
+      <view class="row">
+        <text class="pill">{{ex.done}}/{{ex.total}}</text>
+        <text class="del" data-ex="{{ex.id}}" bindtap="removeExercise">✕</text>
+      </view>
+    </view>
+
+    <view class="setrow head">
+      <text style="width: 60rpx;">组</text>
+      <text style="flex: 1; text-align: center;">重量 kg</text>
+      <text style="flex: 1; text-align: center;">次数</text>
+      <text style="width: 90rpx; text-align: center;">完成</text>
+    </view>
+
+    <view class="setrow" wx:for="{{ex.sets}}" wx:for-item="set" wx:key="id">
+      <text style="width: 60rpx;" class="muted">{{set.index}}</text>
+      <input class="setinput" type="digit" value="{{set.weight}}" data-ex="{{ex.id}}" data-set="{{set.id}}" data-field="weight" bindinput="onSetInput" />
+      <input class="setinput" type="number" value="{{set.reps}}" data-ex="{{ex.id}}" data-set="{{set.id}}" data-field="reps" bindinput="onSetInput" />
+      <view class="check {{set.done ? 'check-on' : ''}}" data-ex="{{ex.id}}" data-set="{{set.id}}" bindtap="toggleSet">{{set.done ? '✓' : ''}}</view>
+    </view>
+
+    <view class="btn-ghost" style="margin-top: 14rpx;" data-ex="{{ex.id}}" bindtap="addSet">+ 加一组</view>
+  </view>
+
+  <view class="btn" bindtap="openAdd">+ 添加动作</view>
+  <view class="btn-ghost" style="margin-top: 16rpx;" bindtap="cancel">放弃这次训练</view>
+
+  <!-- 组间休息 -->
+  <view class="rest" wx:if="{{restLeft > 0}}">
+    <view class="row between">
+      <text>休息 {{restLeft}}s</text>
+      <view class="row">
+        <text class="restbtn" bindtap="addRest">+15s</text>
+        <text class="restbtn" bindtap="skipRest">跳过</text>
+      </view>
+    </view>
+    <view class="bar" style="margin-top: 10rpx;">
+      <view class="bar-inner" style="width: {{restPct}}%; background: #4ADE80;"></view>
+    </view>
+  </view>
+
+  <!-- 添加动作 -->
+  <view wx:if="{{showAdd}}" class="mask" bindtap="closeAdd">
+    <view class="panel" catchtap="noop">
+      <text class="title">添加动作</text>
+      <input class="field" placeholder="动作名，如 杠铃卧推" value="{{form.name}}" data-field="name" bindinput="onFormInput" />
+      <view class="row">
+        <text class="label">组数</text>
+        <input class="field" type="number" value="{{form.sets}}" data-field="sets" bindinput="onFormInput" />
+        <text class="label">次数</text>
+        <input class="field" type="number" value="{{form.reps}}" data-field="reps" bindinput="onFormInput" />
+      </view>
+      <view class="btn" style="margin-top: 20rpx;" bindtap="confirmAdd">添加</view>
+      <view class="btn-ghost" style="margin-top: 12rpx;" bindtap="closeAdd">取消</view>
+    </view>
+  </view>
+</view>
