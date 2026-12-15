@@ -87,7 +87,7 @@ Page({
     const id = e.currentTarget.dataset.id
     const food = store.load().foods.find(f => f.id === id)
     if (!food) return
-    const grams = food.base || 100
+    const grams = (food.grams && food.grams > 0) ? food.grams : (food.base || 100)
     this.setData({ selected: { id: food.id, name: food.name, base: food.base || 100, kcal: food.kcal, p: food.p, c: food.c, f: food.f }, showPanel: true, grams: String(grams) })
     this.updatePreview(String(grams))
   },

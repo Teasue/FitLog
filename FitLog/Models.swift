@@ -589,7 +589,17 @@ struct AppData: Codable {
         profile = try box.decodeIfPresent(Profile.self, forKey: .profile) ?? Profile()
         goals = try box.decodeIfPresent(Goals.self, forKey: .goals) ?? Goals()
         let loadedFoods = try box.decodeIfPresent([Food].self, forKey: .foods) ?? []
-        foods = loadedFoods.isEmpty ? SeedData.foods : loadedFoods
+        if loadedFoods.isEmpty {
+            foods = SeedData.foods
+        } else {
+            // 老用户升级：把种子库新增的食物按名字合并进来（不会覆盖用户改过的/自定义的）
+            var merged = loadedFoods
+            let known = Set(merged.map { $0.name })
+            for food in SeedData.foods where !known.contains(food.name) {
+                merged.append(food)
+            }
+            foods = merged
+        }
         favorites = try box.decodeIfPresent([String].self, forKey: .favorites) ?? []
         recent = try box.decodeIfPresent([String].self, forKey: .recent) ?? []
         combos = try box.decodeIfPresent([MealCombo].self, forKey: .combos) ?? []

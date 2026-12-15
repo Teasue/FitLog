@@ -23,8 +23,21 @@ function makeFood(row) {
     c: row.c,
     f: row.f,
     base: row.base || 100,
+    serving: row.serving || null,
+    grams: row.grams || 0,
     isCustom: !!row.isCustom,
   }
+}
+
+// 把种子库新增的食物按名字补进现有数据（老用户升级用）
+function mergeSeedFoods(state) {
+  if (!state.foods) state.foods = []
+  const known = {}
+  state.foods.forEach(f => { known[f.name] = true })
+  Seed.foods.forEach(row => {
+    if (!known[row.name]) state.foods.push(makeFood(row))
+  })
+  return state
 }
 
 function defaults() {
@@ -48,6 +61,7 @@ function load() {
   if (raw && raw.version) {
     state = raw
     if (!state.foods || !state.foods.length) state.foods = Seed.foods.map(makeFood)
+    else mergeSeedFoods(state)
   } else {
     state = defaults()
     save()
@@ -398,6 +412,7 @@ function importJSON(text) {
   if (!incoming || !incoming.version) throw new Error('不是 FitLog 备份文件')
   state = incoming
   if (!state.foods || !state.foods.length) state.foods = Seed.foods.map(makeFood)
+  else mergeSeedFoods(state)
   save()
   return true
 }
