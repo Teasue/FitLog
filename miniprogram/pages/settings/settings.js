@@ -93,6 +93,24 @@ Page({
     }
   },
 
+  copyBackup() {
+    wx.setClipboardData({ data: store.exportJSON(), success: () => wx.showToast({ title: '备份文本已复制', icon: 'success' }) })
+  },
+
+  importClipboard() {
+    wx.getClipboardData({
+      success: res => {
+        try {
+          store.importJSON(res.data)
+          this.refresh()
+          wx.showToast({ title: '导入成功', icon: 'success' })
+        } catch (e) {
+          wx.showToast({ title: '剪贴板里不是备份文本', icon: 'none' })
+        }
+      },
+    })
+  },
+
   importData() {
     wx.chooseMessageFile({
       count: 1, type: 'file', extension: ['json'],
