@@ -81,10 +81,7 @@ struct TemplateEditorView: View {
 
     private func smallField(_ unit: String, value: Binding<Int>) -> some View {
         HStack(spacing: 3) {
-            TextField("0", value: value, format: .number)
-                .keyboardType(.numberPad)
-                .multilineTextAlignment(.center)
-                .font(.system(size: 15, weight: .semibold))
+            IntegerField(placeholder: "0", value: value, fontSize: 15, alignment: .center)
                 .frame(width: 38)
             Text(unit).font(.system(size: 11)).foregroundStyle(Palette.text3)
         }
@@ -95,10 +92,7 @@ struct TemplateEditorView: View {
 
     private func smallField(_ unit: String, value: Binding<Double>) -> some View {
         HStack(spacing: 3) {
-            TextField("0", value: value, format: .number)
-                .keyboardType(.decimalPad)
-                .multilineTextAlignment(.center)
-                .font(.system(size: 15, weight: .semibold))
+            DecimalField(placeholder: "0", value: value, fontSize: 15, alignment: .center)
                 .frame(width: 44)
             Text(unit).font(.system(size: 11)).foregroundStyle(Palette.text3)
         }

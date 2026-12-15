@@ -71,9 +71,7 @@ struct SettingsView: View {
             HStack {
                 Text("年龄")
                 Spacer()
-                TextField("28", value: store.binding(\.profile.age), format: .number)
-                    .keyboardType(.numberPad)
-                    .multilineTextAlignment(.trailing)
+                IntegerField(placeholder: "28", value: store.binding(\.profile.age), fontSize: 17, alignment: .trailing)
                     .frame(width: 60)
                 Text("岁").foregroundStyle(Palette.text3)
             }
@@ -81,9 +79,7 @@ struct SettingsView: View {
             HStack {
                 Text("身高")
                 Spacer()
-                TextField("175", value: store.binding(\.profile.height), format: .number)
-                    .keyboardType(.decimalPad)
-                    .multilineTextAlignment(.trailing)
+                DecimalField(placeholder: "175", value: store.binding(\.profile.height), fontSize: 17, alignment: .trailing)
                     .frame(width: 70)
                 Text("cm").foregroundStyle(Palette.text3)
             }
@@ -91,9 +87,7 @@ struct SettingsView: View {
             HStack {
                 Text("当前体重")
                 Spacer()
-                TextField("70", value: store.binding(\.profile.weight), format: .number)
-                    .keyboardType(.decimalPad)
-                    .multilineTextAlignment(.trailing)
+                DecimalField(placeholder: "70", value: store.binding(\.profile.weight), fontSize: 17, alignment: .trailing)
                     .frame(width: 70)
                 Text("kg").foregroundStyle(Palette.text3)
             }
@@ -101,9 +95,7 @@ struct SettingsView: View {
             HStack {
                 Text("目标体重")
                 Spacer()
-                TextField("65", value: store.binding(\.profile.targetWeight), format: .number)
-                    .keyboardType(.decimalPad)
-                    .multilineTextAlignment(.trailing)
+                DecimalField(placeholder: "65", value: store.binding(\.profile.targetWeight), fontSize: 17, alignment: .trailing)
                     .frame(width: 70)
                 Text("kg").foregroundStyle(Palette.text3)
             }
@@ -132,18 +124,14 @@ struct SettingsView: View {
             HStack {
                 Text("饮水")
                 Spacer()
-                TextField("2500", value: store.binding(\.goals.water), format: .number)
-                    .keyboardType(.numberPad)
-                    .multilineTextAlignment(.trailing)
+                IntegerField(placeholder: "2500", value: store.binding(\.goals.water), fontSize: 17, alignment: .trailing)
                     .frame(width: 70)
                 Text("ml").foregroundStyle(Palette.text3)
             }
             HStack {
                 Text("每周训练")
                 Spacer()
-                TextField("4", value: store.binding(\.goals.workoutsPerWeek), format: .number)
-                    .keyboardType(.numberPad)
-                    .multilineTextAlignment(.trailing)
+                IntegerField(placeholder: "4", value: store.binding(\.goals.workoutsPerWeek), fontSize: 17, alignment: .trailing)
                     .frame(width: 50)
                 Text("次").foregroundStyle(Palette.text3)
             }
@@ -165,9 +153,7 @@ struct SettingsView: View {
         HStack {
             Text(title)
             Spacer()
-            TextField("0", value: value, format: .number)
-                .keyboardType(keyboard)
-                .multilineTextAlignment(.trailing)
+            DecimalField(placeholder: "0", value: value, fontSize: 17, alignment: .trailing)
                 .frame(width: 70)
             Text(unit).foregroundStyle(Palette.text3)
         }

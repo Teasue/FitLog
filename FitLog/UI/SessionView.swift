@@ -270,10 +270,7 @@ struct SessionView: View {
 
     private func numberField(value: Binding<Double>, suffix: String) -> some View {
         HStack(spacing: 0) {
-            TextField("0", value: value, format: .number)
-                .keyboardType(.decimalPad)
-                .multilineTextAlignment(.center)
-                .font(.system(size: 16, weight: .semibold))
+            DecimalField(placeholder: "0", value: value, fontSize: 16, alignment: .center)
                 .frame(maxWidth: .infinity)
             Text(suffix)
                 .font(.system(size: 9.5))

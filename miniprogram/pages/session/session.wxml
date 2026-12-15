@@ -30,7 +30,7 @@
     <view class="setrow" wx:for="{{ex.sets}}" wx:for-item="set" wx:key="id">
       <text style="width: 60rpx;" class="muted">{{set.index}}</text>
       <input class="setinput" type="digit" value="{{set.weight}}" data-ex="{{ex.id}}" data-set="{{set.id}}" data-field="weight" bindinput="onSetInput" />
-      <input class="setinput" type="number" value="{{set.reps}}" data-ex="{{ex.id}}" data-set="{{set.id}}" data-field="reps" bindinput="onSetInput" />
+      <input class="setinput" type="digit" value="{{set.reps}}" data-ex="{{ex.id}}" data-set="{{set.id}}" data-field="reps" bindinput="onSetInput" />
       <view class="check {{set.done ? 'check-on' : ''}}" data-ex="{{ex.id}}" data-set="{{set.id}}" bindtap="toggleSet">{{set.done ? '✓' : ''}}</view>
     </view>
 

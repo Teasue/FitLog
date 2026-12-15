@@ -134,7 +134,23 @@ Page({
       if (!target) return
       target[field] = Number(value) || 0
     })
-    this.sync()
+    // 只更新这一格显示的文字，不整体 sync —— 否则用户输入的「60.」会被回写成「60」，
+    // 小数点就被吃掉了（2026-12-15 修）
+    const exercises = this.data.exercises.map(item => {
+      if (item.id !== ex) return item
+      return Object.assign({}, item, {
+        sets: item.sets.map(s => (s.id === set ? Object.assign({}, s, { [field]: value }) : s)),
+      })
+    })
+    const session = store.session()
+    const allSets = (session ? session.exercises : []).reduce((a, e) => a.concat(e.sets), [])
+    const done = allSets.filter(s => s.done)
+    this.setData({
+      exercises,
+      totalSets: allSets.length,
+      doneSets: done.length,
+      volume: Math.round(done.reduce((a, s) => a + (Number(s.weight) || 0) * (Number(s.reps) || 0), 0)),
+    })
   },
 
   addSet(e) {

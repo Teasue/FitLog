@@ -16,7 +16,7 @@
         <text class="label">组数</text>
         <input class="field small" type="number" value="{{item.sets}}" data-index="{{index}}" data-field="sets" bindinput="onExerciseInput" />
         <text class="label">次数</text>
-        <input class="field small" type="number" value="{{item.reps}}" data-index="{{index}}" data-field="reps" bindinput="onExerciseInput" />
+        <input class="field small" type="digit" value="{{item.reps}}" data-index="{{index}}" data-field="reps" bindinput="onExerciseInput" />
         <text class="del" data-index="{{index}}" bindtap="removeExercise">✕</text>
       </view>
     </view>

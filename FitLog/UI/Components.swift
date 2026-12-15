@@ -311,3 +311,69 @@ extension View {
         shadow(color: Color.black.opacity(0.05), radius: 14, x: 0, y: 8)
     }
 }
+
+// MARK: - 小数 / 整数输入框（用字符串持有编辑状态，避免「60.」被回写成「60」）
+
+struct DecimalField: View {
+    let placeholder: String
+    @Binding var value: Double
+    var fontSize: CGFloat = 16
+    var alignment: TextAlignment = .center
+
+    @State private var text = ""
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        TextField(placeholder, text: $text)
+            .keyboardType(.decimalPad)
+            .multilineTextAlignment(alignment)
+            .font(.system(size: fontSize, weight: .semibold))
+            .focused($focused)
+            .onAppear { text = Self.format(value) }
+            .onChange(of: text) { _, newValue in
+                let cleaned = newValue.replacingOccurrences(of: ",", with: ".")
+                if cleaned.isEmpty { value = 0; return }
+                if let parsed = Double(cleaned) { value = parsed }
+            }
+            .onChange(of: value) { _, newValue in
+                if !focused { text = Self.format(newValue) }
+            }
+    }
+
+    /// 编辑时原样保留「60.」，失焦后才用这个格式化
+    static func format(_ value: Double) -> String {
+        guard value != 0 else { return "" }
+        if value == value.rounded() { return String(Int(value)) }
+        var text = String(format: "%.2f", value)
+        while text.hasSuffix("0") { text.removeLast() }
+        if text.hasSuffix(".") { text.removeLast() }
+        return text
+    }
+}
+
+struct IntegerField: View {
+    let placeholder: String
+    @Binding var value: Int
+    var fontSize: CGFloat = 16
+    var alignment: TextAlignment = .center
+
+    @State private var text = ""
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        TextField(placeholder, text: $text)
+            .keyboardType(.numberPad)
+            .multilineTextAlignment(alignment)
+            .font(.system(size: fontSize, weight: .semibold))
+            .focused($focused)
+            .onAppear { text = value == 0 ? "" : String(value) }
+            .onChange(of: text) { _, newValue in
+                let digits = newValue.filter { $0.isNumber }
+                if digits != newValue { text = digits }
+                value = Int(digits) ?? 0
+            }
+            .onChange(of: value) { _, newValue in
+                if !focused { text = newValue == 0 ? "" : String(newValue) }
+            }
+    }
+}
