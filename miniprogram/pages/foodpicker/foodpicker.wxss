@@ -8,13 +8,19 @@
 .mask {
   position: fixed; left: 0; top: 0; right: 0; bottom: 0;
   background: rgba(0,0,0,0.6); display: flex; align-items: flex-end; z-index: 99;
+  transition: bottom 0.18s ease-out;
 }
-.panel { width: 100%; background: var(--card2); border-radius: 32rpx 32rpx 0 0; padding: 32rpx 28rpx 48rpx; }
+.panel {
+  width: 100%; box-sizing: border-box; background: var(--card2);
+  border-radius: 32rpx 32rpx 0 0; padding: 32rpx 28rpx 48rpx;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
 .grams {
   width: 220rpx; text-align: center; font-size: 64rpx; font-weight: 800;
   border-bottom: 3rpx solid var(--accent); color: var(--text);
 }
-.quick-form { margin-top: 16rpx; }
+.quick-scroll { width: 100%; }
+.quick-form { padding: 16rpx 0 4rpx; }
 .field {
   flex: 1; background: var(--card); border-radius: 16rpx; padding: 16rpx 20rpx;
   margin: 8rpx 0; color: var(--text); font-size: 28rpx;

@@ -35,12 +35,12 @@
   <view class="btn-ghost" style="margin-top: 12rpx;" bindtap="openQuick">只填营养数据（不保存食物）</view>
 
   <!-- 份量面板 -->
-  <view wx:if="{{showPanel}}" class="mask" bindtap="closePanel">
-    <view class="panel" catchtap="noop">
+  <view wx:if="{{showPanel}}" class="mask" style="bottom: {{keyboardHeight}}px;" bindtap="closePanel">
+    <view class="panel" style="max-height: {{panelMaxHeight}}px;" catchtap="noop">
       <text class="title">{{selected.name}}</text>
       <view class="muted" style="margin: 8rpx 0 20rpx;">每 {{selected.base}}g 含 {{selected.kcal}} kcal</view>
       <view class="row" style="justify-content: center; align-items: baseline;">
-        <input class="grams" type="digit" value="{{grams}}" bindinput="onGrams" focus />
+        <input class="grams" type="digit" value="{{grams}}" bindinput="onGrams" focus adjust-position="{{false}}" />
         <text class="muted" style="margin-left: 8rpx;">g</text>
       </view>
       <view class="row" style="justify-content: center; gap: 24rpx; margin-top: 16rpx;" wx:if="{{preview}}">
@@ -55,18 +55,20 @@
   </view>
 
   <!-- 只填营养 -->
-  <view wx:if="{{showQuick}}" class="mask" bindtap="closeQuick">
-    <view class="panel" catchtap="noop">
+  <view wx:if="{{showQuick}}" class="mask" style="bottom: {{keyboardHeight}}px;" bindtap="closeQuick">
+    <view id="quickPanel" class="panel" style="max-height: {{panelMaxHeight}}px;" catchtap="noop">
       <text class="title">记录{{title}}</text>
-      <view class="quick-form">
-        <input class="field" placeholder="名称（可留空）" value="{{quick.name}}" data-field="name" bindinput="onQuickInput" />
-        <view class="row"><text class="field-label">热量</text><input class="field" type="digit" placeholder="0" value="{{quick.kcal}}" data-field="kcal" bindinput="onQuickInput" /><text class="unit">kcal</text></view>
-        <view class="row"><text class="field-label">蛋白质</text><input class="field" type="digit" placeholder="0" value="{{quick.p}}" data-field="p" bindinput="onQuickInput" /><text class="unit">g</text></view>
-        <view class="row"><text class="field-label">碳水</text><input class="field" type="digit" placeholder="0" value="{{quick.c}}" data-field="c" bindinput="onQuickInput" /><text class="unit">g</text></view>
-        <view class="row"><text class="field-label">脂肪</text><input class="field" type="digit" placeholder="0" value="{{quick.f}}" data-field="f" bindinput="onQuickInput" /><text class="unit">g</text></view>
-      </view>
-      <view class="btn" style="margin-top: 20rpx;" bindtap="confirmQuick">添加</view>
-      <view class="btn-ghost" style="margin-top: 12rpx;" bindtap="closeQuick">取消</view>
+      <scroll-view id="quickScroll" class="quick-scroll" scroll-y scroll-into-view="{{quickFocusId}}" style="height: {{quickScrollHeight}}px;">
+        <view id="quickInner" class="quick-form">
+          <input id="quick-name" class="field" placeholder="名称（可留空）" value="{{quick.name}}" data-field="name" bindinput="onQuickInput" bindfocus="onQuickFocus" bindblur="onQuickBlur" adjust-position="{{false}}" />
+          <view class="row"><text class="field-label">热量</text><input id="quick-kcal" class="field" type="digit" placeholder="0" value="{{quick.kcal}}" data-field="kcal" bindinput="onQuickInput" bindfocus="onQuickFocus" bindblur="onQuickBlur" adjust-position="{{false}}" /><text class="unit">kcal</text></view>
+          <view class="row"><text class="field-label">蛋白质</text><input id="quick-p" class="field" type="digit" placeholder="0" value="{{quick.p}}" data-field="p" bindinput="onQuickInput" bindfocus="onQuickFocus" bindblur="onQuickBlur" adjust-position="{{false}}" /><text class="unit">g</text></view>
+          <view class="row"><text class="field-label">碳水</text><input id="quick-c" class="field" type="digit" placeholder="0" value="{{quick.c}}" data-field="c" bindinput="onQuickInput" bindfocus="onQuickFocus" bindblur="onQuickBlur" adjust-position="{{false}}" /><text class="unit">g</text></view>
+          <view class="row"><text class="field-label">脂肪</text><input id="quick-f" class="field" type="digit" placeholder="0" value="{{quick.f}}" data-field="f" bindinput="onQuickInput" bindfocus="onQuickFocus" bindblur="onQuickBlur" adjust-position="{{false}}" /><text class="unit">g</text></view>
+          <view class="btn" style="margin-top: 20rpx;" bindtap="confirmQuick">添加</view>
+          <view class="btn-ghost" style="margin-top: 12rpx;" bindtap="closeQuick">取消</view>
+        </view>
+      </scroll-view>
     </view>
   </view>
 </view>

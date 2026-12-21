@@ -9,16 +9,54 @@ Page({
     query: '', foods: [], tab: 'favorite', combos: [],
     selected: null, showPanel: false, grams: '100', preview: null,
     showQuick: false, quick: { name: '', kcal: '', p: '', c: '', f: '' },
+    keyboardHeight: 0, panelMaxHeight: 0,
+    quickFocusId: '', quickScrollHeight: 0,
   },
 
   onLoad(options) {
     const slot = options.slot || 'breakfast'
+    const info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : wx.getSystemInfoSync()
+    this._windowHeight = (info && info.windowHeight) || 667
+    this._keyboardListener = res => this.handleKeyboardHeight(res)
     this.setData({
       slot,
       key: options.key || store.todayKey(),
       title: SLOT_TITLE[slot] || '餐',
+      panelMaxHeight: this.panelHeightFor(0),
     })
     this.filter('')
+  },
+
+  onShow() {
+    if (this._keyboardListener && wx.onKeyboardHeightChange) wx.onKeyboardHeightChange(this._keyboardListener)
+    if (this.data.showQuick) this.applyQuickScrollHeight()
+  },
+
+  onHide() {
+    if (this._keyboardListener && wx.offKeyboardHeightChange) wx.offKeyboardHeightChange(this._keyboardListener)
+    this._quickFocusField = ''
+    if (this.data.keyboardHeight || this.data.quickFocusId) {
+      this.setData({ keyboardHeight: 0, panelMaxHeight: this.panelHeightFor(0), quickFocusId: '' })
+    }
+  },
+
+  onUnload() {
+    if (this._keyboardListener && wx.offKeyboardHeightChange) wx.offKeyboardHeightChange(this._keyboardListener)
+  },
+
+  // 底部弹层是 fixed 的：微信默认只会把页面往上推，弹层仍会被键盘盖住。
+  // 这里监听真实键盘高度，自己把弹层顶到键盘上方，并把面板高度限制在可见区域内。
+  panelHeightFor(keyboardHeight) {
+    return Math.max(120, Math.round((this._windowHeight || 667) - keyboardHeight - 16))
+  },
+
+  handleKeyboardHeight(res) {
+    const keyboardHeight = Math.max(0, (res && res.height) || 0)
+    if (keyboardHeight === this.data.keyboardHeight) return
+    this.setData({ keyboardHeight, panelMaxHeight: this.panelHeightFor(keyboardHeight) }, () => {
+      this.applyQuickScrollHeight()
+      if (keyboardHeight > 0) this.revealQuickField()
+    })
   },
 
   filter(query) {
@@ -52,7 +90,7 @@ Page({
     this.filter(this.data.query)
   },
 
-  goCustom() { wx.navigateTo({ url: '/pages/customfood/customfood' }) },
+  goCustom() { wx.hideKeyboard(); wx.navigateTo({ url: '/pages/customfood/customfood' }) },
 
   longPressFood(e) {
     const id = e.currentTarget.dataset.id
@@ -73,6 +111,7 @@ Page({
   applyCombo(e) {
     const id = e.currentTarget.dataset.id
     const count = store.applyCombo(id, this.data.key, this.data.slot)
+    wx.hideKeyboard()
     wx.showToast({ title: '已记入 ' + count + ' 样', icon: 'success' })
     setTimeout(() => wx.navigateBack(), 400)
   },
@@ -107,7 +146,11 @@ Page({
     } })
   },
 
-  closePanel() { this.setData({ showPanel: false, selected: null }) },
+  closePanel() {
+    this._quickFocusField = ''
+    wx.hideKeyboard()
+    this.setData({ showPanel: false, selected: null, quickFocusId: '' })
+  },
   noop() {},
 
   confirmAdd() {
@@ -125,13 +168,67 @@ Page({
       f: Math.round(food.f * k * 10) / 10,
       foodId: food.id,
     }, this.data.key)
+    wx.hideKeyboard()
     wx.showToast({ title: '已记录', icon: 'success' })
     setTimeout(() => wx.navigateBack(), 400)
   },
 
   // 只填营养数据
-  openQuick() { this.setData({ showQuick: true, quick: { name: '', kcal: '', p: '', c: '', f: '' } }) },
-  closeQuick() { this.setData({ showQuick: false }) },
+  openQuick() {
+    this._quickFocusField = ''
+    this._quickChrome = 0
+    this._quickInnerHeight = 0
+    this.setData({
+      showQuick: true, quick: { name: '', kcal: '', p: '', c: '', f: '' },
+      quickFocusId: '', quickScrollHeight: 0,
+    }, () => this.measureQuick())
+  },
+
+  closeQuick() {
+    this._quickFocusField = ''
+    wx.hideKeyboard()
+    this.setData({ showQuick: false, quickFocusId: '', quickScrollHeight: 0 })
+  },
+
+  onQuickFocus(e) {
+    this._quickFocusField = e.currentTarget.dataset.field
+    this.revealQuickField()
+  },
+  onQuickBlur() { this._quickFocusField = '' },
+
+  // 量出标题/内边距占的高度和表单本身的高度，键盘挡住时把表单放进可滚动区域
+  measureQuick() {
+    const query = wx.createSelectorQuery()
+    query.select('#quickPanel').boundingClientRect()
+    query.select('#quickScroll').boundingClientRect()
+    query.select('#quickInner').boundingClientRect()
+    query.exec(res => {
+      if (!this.data.showQuick || !res || !res[0] || !res[2]) return
+      this._quickChrome = Math.max(0, res[0].height - (res[1] ? res[1].height : 0))
+      this._quickInnerHeight = res[2].height
+      this.applyQuickScrollHeight()
+    })
+  },
+
+  applyQuickScrollHeight() {
+    if (!this.data.showQuick || !this._quickInnerHeight) return
+    const available = Math.max(120, this.data.panelMaxHeight - (this._quickChrome || 0))
+    const height = Math.round(Math.min(this._quickInnerHeight, available))
+    if (height === this.data.quickScrollHeight) return
+    this.setData({ quickScrollHeight: height }, () => {
+      if (this._quickFocusField) this.revealQuickField()
+    })
+  },
+
+  // 键盘弹出后聚焦的输入框可能滚到可视区外，重新指定 scroll-into-view 把它滚回来
+  revealQuickField() {
+    if (!this.data.showQuick || !this._quickFocusField) return
+    const id = 'quick-' + this._quickFocusField
+    this.setData({ quickFocusId: '' }, () => {
+      if (this.data.showQuick && this._quickFocusField) this.setData({ quickFocusId: id })
+    })
+  },
+
   onQuickInput(e) {
     const field = e.currentTarget.dataset.field
     const quick = Object.assign({}, this.data.quick)
@@ -150,6 +247,7 @@ Page({
       name: (q.name || '').trim() || '快速记录',
       grams: 0, kcal, p, c, f, foodId: null,
     }, this.data.key)
+    wx.hideKeyboard()
     wx.showToast({ title: '已记录', icon: 'success' })
     setTimeout(() => wx.navigateBack(), 400)
   },
