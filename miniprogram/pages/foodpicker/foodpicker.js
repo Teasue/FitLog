@@ -59,6 +59,15 @@ Page({
     })
   },
 
+  // 兜底：部分机型 / 基础库不触发 wx.onKeyboardHeightChange，输入框自身的键盘高度事件同样能拿到
+  onKeyboardHeightEvent(e) { this.handleKeyboardHeight(e.detail || {}) },
+
+  // 兜底：聚焦事件的 detail.height 也是当前键盘高度（基础库 1.9.90+）
+  onGramsFocus(e) {
+    const height = e.detail && e.detail.height
+    if (height > 0) this.handleKeyboardHeight({ height })
+  },
+
   filter(query) {
     const s = store.load()
     const q = (query || '').trim()
@@ -192,6 +201,8 @@ Page({
 
   onQuickFocus(e) {
     this._quickFocusField = e.currentTarget.dataset.field
+    const height = e.detail && e.detail.height
+    if (height > 0) this.handleKeyboardHeight({ height })
     this.revealQuickField()
   },
   onQuickBlur() { this._quickFocusField = '' },
